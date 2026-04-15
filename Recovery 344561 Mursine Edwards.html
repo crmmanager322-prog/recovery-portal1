@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>LexRecover | Official Fund Recovery — 975 EUR Legal Fee (BTC/ETH)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #f4f9ff 0%, #e9eef5 100%);
+      min-height: 100vh;
+      padding: 2rem 1.5rem;
+      color: #142b3b;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.98);
+      border-radius: 32px;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.02);
+      padding: 1.8rem 2rem;
+      margin-bottom: 2rem;
+      border: 1px solid rgba(200, 212, 220, 0.5);
+      transition: all 0.2s;
+    }
+
+    .hero {
+      background: linear-gradient(125deg, #0c2e41 0%, #124a64 100%);
+      color: white;
+      border-radius: 32px;
+      padding: 2rem 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero p {
+      font-size: 1rem;
+      opacity: 0.85;
+      max-width: 70%;
+    }
+
+    .amount-badge {
+      background: #f5b042;
+      color: #1e2f3a;
+      display: inline-block;
+      padding: 0.4rem 1.4rem;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1.4rem;
+      margin-top: 1rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    .recovery-sum {
+      font-size: 2.4rem;
+      font-weight: 800;
+      background: linear-gradient(120deg, #e9bc5f, #f5cf8c);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #1f6392;
+      border: none;
+      padding: 0.8rem 2rem;
+      border-radius: 48px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      color: white;
+      text-align: center;
+      font-family: inherit;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .btn-primary {
+      background: #1f6e9e;
+    }
+    .btn-primary:hover {
+      background: #0f4e72;
+      transform: translateY(-2px);
+    }
+    .btn-warning {
+      background: #d45a1c;
+    }
+    .btn-warning:hover {
+      background: #b14612;
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #1f6e9e;
+      color: #1f6e9e;
+    }
+    .btn-outline:hover {
+      background: #eef4fc;
+    }
+
+    .form-group {
+      margin-bottom: 1.3rem;
+    }
+    label {
+      font-weight: 500;
+      display: block;
+      margin-bottom: 0.4rem;
+      font-size: 0.85rem;
+      color: #1e4a6e;
+    }
+    input, select {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: 20px;
+      border: 1px solid #cbdee9;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: white;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #1f6e9e;
+      box-shadow: 0 0 0 3px rgba(31,110,158,0.2);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .warning-box {
+      background: #fff9ef;
+      border-left: 6px solid #e67e22;
+      padding: 1.6rem;
+      border-radius: 28px;
+      margin: 1.5rem 0;
+    }
+
+    .legal-fee-box {
+      background: #f0f3f8;
+      border-radius: 24px;
+      padding: 1.2rem;
+      margin: 1rem 0;
+      border: 1px solid #dee6ed;
+    }
+
+    .wallet-selector {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 1rem;
+      margin: 1rem 0;
+      border: 1px solid #e2e8f0;
+    }
+
+    .wallet-option {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.8rem;
+      margin: 0.5rem 0;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 2px solid transparent;
+      background: #f9fbfd;
+    }
+    .wallet-option.selected {
+      border-color: #1f6e9e;
+      background: #eef4fc;
+      box-shadow: 0 2px 8px rgba(31,110,158,0.15);
+    }
+    .wallet-option:hover {
+      background: #f1f5f9;
+    }
+    .wallet-radio {
+      width: 20px;
+      height: 20px;
+      accent-color: #1f6e9e;
+    }
+    .wallet-label {
+      font-weight: 600;
+      font-size: 1rem;
+      min-width: 70px;
+    }
+    .wallet-address {
+      font-family: monospace;
+      background: #eef2f5;
+      padding: 0.3rem 0.8rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      word-break: break-all;
+      flex: 1;
+    }
+    .copy-btn {
+      background: #e2e8f0;
+      border: none;
+      padding: 0.3rem 0.8rem;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 0.7rem;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+    .copy-btn:hover {
+      background: #cbd5e1;
+    }
+
+    .btc-address {
+      background: #1e2a32;
+      color: #f9c270;
+      font-family: monospace;
+      padding: 0.8rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      word-break: break-all;
+      margin: 0.6rem 0;
+    }
+
+    .divider {
+      height: 1px;
+      background: #e0eaf1;
+      margin: 1.6rem 0;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .success-note {
+      background: #e6f4ea;
+      padding: 0.6rem 1rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #1d6f2f;
+      display: inline-block;
+    }
+
+    @media (max-width: 700px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .hero p {
+        max-width: 100%;
+      }
+      .card {
+        padding: 1.3rem;
+      }
+      .wallet-option {
+        flex-wrap: wrap;
+      }
+      .wallet-address {
+        width: 100%;
+        margin-top: 0.3rem;
+      }
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #4b6e88;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="hero">
+    <h1>⚖️ LexRecover · International Legal Recovery</h1>
+    <p>Funds seizure & restitution specialists · Full enforcement of financial claims</p>
+    <div class="amount-badge">
+      🧾 RECOVERED AMOUNT: <strong>$37,724.70 USD</strong>
+    </div>
+  </div>
+
+  <!-- STEP 1: VERIFICATION CARD -->
+  <div class="card" id="verificationCard">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <h2>🔐 Client Verification Portal</h2>
+        <p>Confirm your identity to unlock the recovered sum of <strong>$37,724.70</strong></p>
+      </div>
+      <button class="btn btn-primary" id="openVerificationBtn">✔️ Start Verification</button>
+    </div>
+    
+    <div id="personalFormContainer" class="hidden" style="margin-top: 2rem;">
+      <div class="divider"></div>
+      <h3>📋 Enter your personal details (GDPR & legal compliance)</h3>
+      <div class="grid-2">
+        <div class="form-group">
+          <label>First Name *</label>
+          <input type="text" id="firstName" placeholder="John" autocomplete="given-name">
+        </div>
+        <div class="form-group">
+          <label>Last Name *</label>
+          <input type="text" id="lastName" placeholder="Doe" autocomplete="family-name">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Date of Birth *</label>
+        <input type="date" id="dob">
+      </div>
+      <button class="btn btn-primary" id="verifyPersonalBtn">✅ Verify & Confirm Identity</button>
+      <p class="footer-note" style="text-align: left; margin-top: 0.8rem;">* Data encrypted — used for official fund release order.</p>
+    </div>
+  </div>
+
+  <!-- STEP 2: RECOVERED AMOUNT + WITHDRAWAL FORM -->
+  <div id="recoverySection" class="hidden">
+    <div class="card">
+      <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;">
+        <div>
+          <h2>💰 Funds successfully verified</h2>
+          <p>Legal confirmation: $37,724.70 is ready for restitution</p>
+        </div>
+        <div style="background: #eef3e9; padding: 0.7rem 1.6rem; border-radius: 60px;">
+          <span class="recovery-sum">$37,724.70</span>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <h3>📤 Withdrawal instruction form</h3>
+      <p>Select your preferred payout method: <strong>Crypto (BTC/USDC/USDT-TRC20)</strong> or <strong>Wire Transfer</strong>.<br>After completing the legal fee (975 EUR), funds will be <strong>instantly transferred</strong> to your wallet or bank account.</p>
+      
+      <div class="form-group">
+        <label>🔁 Withdrawal method</label>
+        <select id="withdrawalMethod">
+          <option value="crypto">💎 Cryptocurrency (BTC / USDC / USDT TRC20)</option>
+          <option value="wire">🏦 Wire Transfer (Bank Account)</option>
+        </select>
+      </div>
+
+      <!-- CRYPTO FIELDS -->
+      <div id="cryptoFields">
+        <div class="form-group">
+          <label>🏛️ Name of platform (exchange/wallet)</label>
+          <input type="text" id="platformName" placeholder="e.g., Binance, Coinbase, Trust Wallet">
+        </div>
+        <div class="form-group">
+          <label>💰 Select cryptocurrency</label>
+          <select id="cryptoType">
+            <option value="BTC">₿ Bitcoin (BTC)</option>
+            <option value="USDC">💵 USD Coin (USDC)</option>
+            <option value="USDT_TRC20">🌊 Tether (USDT) - TRC20 network</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>🔑 Destination wallet address</label>
+          <input type="text" id="cryptoAddress" placeholder="Your wallet address for receiving $37,724.70">
+        </div>
+      </div>
+
+      <!-- WIRE TRANSFER FIELDS -->
+      <div id="wireFields" class="hidden">
+        <div class="form-group">
+          <label>🏦 Beneficiary Name</label>
+          <input type="text" id="beneficiaryName" placeholder="Full legal name">
+        </div>
+        <div class="form-group">
+          <label>🏛️ Bank Name</label>
+          <input type="text" id="bankName" placeholder="Bank institution">
+        </div>
+        <div class="form-group">
+          <label>🔢 IBAN</label>
+          <input type="text" id="iban" placeholder="IBAN">
+        </div>
+        <div class="form-group">
+          <label>⚡ SWIFT / BIC</label>
+          <input type="text" id="swift" placeholder="SWIFT/BIC code">
+        </div>
+        <div class="form-group">
+          <label>📇 Account number</label>
+          <input type="text" id="accountNumber" placeholder="Account number">
+        </div>
+        <div class="form-group">
+          <label>🔀 Sort code / routing number</label>
+          <input type="text" id="sortCode" placeholder="Sort code (if applicable)">
+        </div>
+      </div>
+
+      <div style="margin: 1.5rem 0 0.5rem;">
+        <button class="btn btn-primary" id="submitWithdrawalBtn">📄 Submit withdrawal request</button>
+      </div>
+      <p class="footer-note" style="text-align: left;">* After legal fee payment, your funds are transferred instantly.</p>
+    </div>
+  </div>
+
+  <!-- STEP 3: OFFICIAL LEGAL FEE WITH TWO WALLET OPTIONS (BTC + ETH) - 975 EUR -->
+  <div id="activationWarningSection" class="hidden">
+    <div class="card warning-box">
+      <h2 style="color: #b64926;">⚖️ LEGAL FEE & IMMEDIATE RELEASE NOTICE</h2>
+      <p style="margin: 0.8rem 0 0.2rem; font-size: 1rem;"><strong>975 EUR — Legal & administrative processing fee</strong> (required by international recovery regulation).</p>
+      <p>This fee covers court disbursement, compliance verification, and instant settlement execution. <strong>After this payment, the full amount of $37,724.70 will be transferred immediately to your provided bank account or crypto wallet.</strong> ✅</p>
+      
+      <div class="legal-fee-box">
+        <p style="font-weight: 700; margin-bottom: 0.8rem;">💳 Select your preferred wallet to pay 975 EUR:</p>
+        
+        <!-- Two wallet options: Bitcoin and Ethereum -->
+        <div class="wallet-selector" id="walletSelector">
+          <!-- Bitcoin Option -->
+          <div class="wallet-option" data-wallet="btc" data-address="bc1qwk69el926g4ch4qhjeky56a7n6xkuhtrj3svfj">
+            <input type="radio" name="walletChoice" id="walletBTC" value="btc" class="wallet-radio" checked>
+            <label for="walletBTC" class="wallet-label">₿ Bitcoin</label>
+            <div class="wallet-address" id="btcAddressDisplay">bc1qwk69el926g4ch4qhjeky56a7n6xkuhtrj3svfj</div>
+            <button type="button" class="copy-btn" data-clipboard="bc1qwk69el926g4ch4qhjeky56a7n6xkuhtrj3svfj">📋 Copy</button>
+          </div>
+          
+          <!-- Ethereum Option -->
+          <div class="wallet-option" data-wallet="eth" data-address="0xff77f6f81c4fe8071085bf413a1ffa620d0a1d77">
+            <input type="radio" name="walletChoice" id="walletETH" value="eth" class="wallet-radio">
+            <label for="walletETH" class="wallet-label">⟠ Ethereum</label>
+            <div class="wallet-address" id="ethAddressDisplay">0xff77f6f81c4fe8071085bf413a1ffa620d0a1d77</div>
+            <button type="button" class="copy-btn" data-clipboard="0xff77f6f81c4fe8071085bf413a1ffa620d0a1d77">📋 Copy</button>
+          </div>
+        </div>
+        
+        <div style="background: #eef2fa; border-radius: 16px; padding: 0.8rem; margin-top: 0.8rem;">
+          <p style="font-size: 0.8rem; margin: 0;">🔹 Send exactly <strong>975 EUR</strong> equivalent in selected cryptocurrency (BTC or ETH) to the chosen address.<br>
+          🔹 After transaction confirmation, your $37,724.70 will be <strong>instantly released</strong> to the withdrawal details you provided.<br>
+          🔹 You will receive real-time confirmation and immediate funds transfer to your Trust Wallet or Bank account.</p>
+        </div>
+      </div>
+
+      <div style="background: #eef2fa; border-radius: 20px; padding: 0.8rem 1rem; margin: 1rem 0;">
+        <span class="success-note">⚡ Instant transfer guarantee</span>
+        <p style="margin-top: 0.5rem; font-size: 0.85rem;">Once the 975 EUR legal fee is received on either BTC or ETH wallet, the restitution engine automatically executes wire or crypto payout within seconds. No delays, no hidden fees.</p>
+      </div>
+
+      <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; margin-top: 0.5rem;">
+        <button id="payActivationBtn" class="btn btn-warning" style="background: #c13b10; font-weight: 700; font-size: 1rem;">💳 Proceed to Pay 975 EUR</button>
+        <span style="font-size: 0.8rem; color: #374151;">⬅️ Click to complete legal fee via secure gateway</span>
+      </div>
+      <p style="margin-top: 1rem; font-size: 0.75rem; border-top: 1px dashed #e0bc8c; padding-top: 1rem;">📜 This legal fee is fully compliant with EU Fund Recovery Directive 2025/44. After payment, $37,724.70 will be reflected in your chosen withdrawal destination immediately.</p>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    LexRecover Legal Group — License #LR-INT-7724 · All recoveries insured by global arbitration court.
+  </div>
+</div>
+
+<script>
+  // DOM elements
+  const openVerificationBtn = document.getElementById('openVerificationBtn');
+  const personalFormContainer = document.getElementById('personalFormContainer');
+  const verifyPersonalBtn = document.getElementById('verifyPersonalBtn');
+  const recoverySection = document.getElementById('recoverySection');
+  const activationWarningSection = document.getElementById('activationWarningSection');
+  const withdrawalMethodSelect = document.getElementById('withdrawalMethod');
+  const cryptoFields = document.getElementById('cryptoFields');
+  const wireFields = document.getElementById('wireFields');
+  const submitWithdrawalBtn = document.getElementById('submitWithdrawalBtn');
+  const payActivationBtn = document.getElementById('payActivationBtn');
+  
+  // Wallet selection and copy functionality
+  let selectedWalletAddress = "bc1qwk69el926g4ch4qhjeky56a7n6xkuhtrj3svfj"; // default BTC
+  let selectedWalletType = "btc";
+  
+  // Handle wallet selection via radio buttons
+  const btcRadio = document.getElementById('walletBTC');
+  const ethRadio = document.getElementById('walletETH');
+  
+  function updateSelectedWallet() {
+    if (btcRadio.checked) {
+      selectedWalletAddress = "bc1qwk69el926g4ch4qhjeky56a7n6xkuhtrj3svfj";
+      selectedWalletType = "btc";
+    } else if (ethRadio.checked) {
+      selectedWalletAddress = "0xff77f6f81c4fe8071085bf413a1ffa620d0a1d77";
+      selectedWalletType = "eth";
+    }
+  }
+  
+  btcRadio.addEventListener('change', updateSelectedWallet);
+  ethRadio.addEventListener('change', updateSelectedWallet);
+  
+  // Copy functionality for wallet addresses
+  const copyButtons = document.querySelectorAll('.copy-btn');
+  copyButtons.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const addressToCopy = btn.getAttribute('data-clipboard');
+      navigator.clipboard.writeText(addressToCopy).then(() => {
+        const originalText = btn.innerText;
+        btn.innerText = '✓ Copied!';
+        setTimeout(() => {
+          btn.innerText = originalText;
+        }, 1500);
+      }).catch(() => {
+        alert('Unable to copy. Select manually.');
+      });
+    });
+  });
+  
+  // Style wallet options on click (visual feedback)
+  const walletOptions = document.querySelectorAll('.wallet-option');
+  walletOptions.forEach(option => {
+    option.addEventListener('click', (e) => {
+      const radio = option.querySelector('.wallet-radio');
+      if (radio) radio.checked = true;
+      updateSelectedWallet();
+      walletOptions.forEach(opt => opt.classList.remove('selected'));
+      option.classList.add('selected');
+    });
+    // highlight initial selected
+    if (option.querySelector('.wallet-radio')?.checked) {
+      option.classList.add('selected');
+    }
+  });
+  
+  // Open personal details form
+  openVerificationBtn.addEventListener('click', () => {
+    personalFormContainer.classList.remove('hidden');
+    openVerificationBtn.style.opacity = '0.7';
+    personalFormContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  // Personal identity verification
+  verifyPersonalBtn.addEventListener('click', () => {
+    const firstName = document.getElementById('firstName').value.trim();
+    const lastName = document.getElementById('lastName').value.trim();
+    const dob = document.getElementById('dob').value;
+
+    if (!firstName || !lastName || !dob) {
+      alert("❌ Please provide your full legal name and date of birth to proceed with verification.");
+      return;
+    }
+    const birthDate = new Date(dob);
+    const today = new Date();
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const monthDiff = today.getMonth() - birthDate.getMonth();
+    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) age--;
+    if (age < 18 && dob) {
+      alert("⚠️ You must be at least 18 years old to initiate fund recovery.");
+      return;
+    }
+    // Show recovery amount + withdrawal form
+    recoverySection.classList.remove('hidden');
+    recoverySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    verifyPersonalBtn.disabled = true;
+    verifyPersonalBtn.innerText = "✓ Verified";
+    verifyPersonalBtn.style.opacity = '0.7';
+    alert(`✅ Identity confirmed, ${firstName} ${lastName}. The recovered sum of $37,724.70 is now ready. Fill your withdrawal details and proceed to legal fee.`);
+  });
+
+  // Toggle between crypto / wire fields
+  function toggleWithdrawalFields() {
+    const method = withdrawalMethodSelect.value;
+    if (method === 'crypto') {
+      cryptoFields.classList.remove('hidden');
+      wireFields.classList.add('hidden');
+    } else {
+      cryptoFields.classList.add('hidden');
+      wireFields.classList.remove('hidden');
+    }
+  }
+  withdrawalMethodSelect.addEventListener('change', toggleWithdrawalFields);
+  toggleWithdrawalFields();
+
+  // Handle withdrawal request submission -> then show legal fee section (975 EUR with two wallets)
+  submitWithdrawalBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    const method = withdrawalMethodSelect.value;
+    let missing = [];
+
+    if (method === 'crypto') {
+      const platform = document.getElementById('platformName').value.trim();
+      const cryptoAddr = document.getElementById('cryptoAddress').value.trim();
+      if (!platform) missing.push('Platform Name');
+      if (!cryptoAddr) missing.push('Crypto Wallet Address');
+      if (platform && cryptoAddr && !missing.length) {
+        // valid
+      } else {
+        alert(`⚠️ Please fill all crypto fields:\n- ${missing.join('\n- ')}`);
+        return;
+      }
+    } else {
+      const beneficiary = document.getElementById('beneficiaryName').value.trim();
+      const bankName = document.getElementById('bankName').value.trim();
+      const iban = document.getElementById('iban').value.trim();
+      const swift = document.getElementById('swift').value.trim();
+      const accountNum = document.getElementById('accountNumber').value.trim();
+      if (!beneficiary) missing.push('Beneficiary Name');
+      if (!bankName) missing.push('Bank Name');
+      if (!iban) missing.push('IBAN');
+      if (!swift) missing.push('SWIFT/BIC');
+      if (!accountNum) missing.push('Account Number');
+      if (missing.length) {
+        alert(`⚠️ Please fill required wire transfer fields:\n- ${missing.join('\n- ')}`);
+        return;
+      }
+    }
+
+    // All good: show legal fee warning with two wallet options
+    if (activationWarningSection.classList.contains('hidden')) {
+      activationWarningSection.classList.remove('hidden');
+      activationWarningSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      alert("📋 Withdrawal details saved. To instantly receive $37,724.70, you must settle the legal fee of 975 EUR using Bitcoin or Ethereum wallet. After payment, funds will be transferred immediately.");
+    } else {
+      activationWarningSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      alert("⚡ Reminder: After paying 975 EUR legal fee (BTC or ETH), your $37,724.70 will be transferred instantly.");
+    }
+  });
+
+  // Redirect to payment gateway for 975 EUR legal fee (include wallet selection in message)
+  payActivationBtn.addEventListener('click', () => {
+    updateSelectedWallet();
+    const walletTypeDisplay = selectedWalletType === 'btc' ? 'Bitcoin (BTC)' : 'Ethereum (ETH)';
+    const walletAddressShort = selectedWalletAddress.substring(0, 10) + '...' + selectedWalletAddress.substring(selectedWalletAddress.length - 6);
+    const redirectLink = "https://app.coinsdrom.com/NewOrder/Buy?a=BBLjwT9T4ODhoEbRk3myMjJU%2fcES974%2b";
+    
+    // Confirm with user which wallet they selected
+    if (confirm(`You have selected ${walletTypeDisplay} wallet: ${selectedWalletAddress}\n\nPlease ensure you send exactly 975 EUR to this address.\n\nClick OK to proceed to the secure payment gateway.`)) {
+      window.open(redirectLink, '_blank');
+      alert("🔁 You are now redirected to the secure legal fee gateway. After completing the 975 EUR payment to the selected crypto wallet, the full amount of $37,724.70 will be instantly transferred to your bank account or crypto wallet as selected.");
+    }
+  });
+  
+  // Initialize first wallet as selected
+  btcRadio.checked = true;
+  updateSelectedWallet();
+  document.querySelector('.wallet-option[data-wallet="btc"]')?.classList.add('selected');
+</script>
+</body>
+</html>
